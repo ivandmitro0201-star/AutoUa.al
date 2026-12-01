@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="Auto UA Albania — платформа для поиска и продажи автомобилей в Албании.">
+    <title>Auto UA Albania — Автомобили в Албании</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <p data-i18n="announcement">Auto UA Albania — твой автомобиль уже ждёт тебя</p>
+        <button class="announcement-close" aria-label="Close announcement" id="closeAnnouncement">×</button>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a class="logo" href="#home" aria-label="Auto UA Albania">
+                <span class="logo-icon">A</span>
+                <span class="logo-text">AUTO <strong>UA</strong><small>ALBANIA</small></span>
+            </a>
+
+            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+                <a href="#home" data-i18n="navHome">Главная</a>
+                <a href="#catalog" data-i18n="navCatalog">Автомобили</a>
+                <a href="#how-it-works" data-i18n="navHow">Как это работает</a>
+                <a href="#pricing" data-i18n="navPricing">Тарифы</a>
+                <a href="#about" data-i18n="navAbout">О проекте</a>
+            </nav>
+
+            <div class="header-actions">
+                <label class="language-control" for="languageSelect">
+                    <span class="language-globe">◎</span>
+                    <select id="languageSelect" aria-label="Select language">
+                        <option value="ru">🇷🇺 RU</option>
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="sq">🇦🇱 SQ</option>
+                        <option value="uk">🇺🇦 UK</option>
+                    </select>
+                </label>
+
+                <button class="header-favorites" id="headerFavorites">
+                    <span>♡</span>
+                    <span data-i18n="favorites">Избранное</span>
+                    <span class="favorites-count" id="favoritesCount">0</span>
+                </button>
+
+                <button class="button button-primary header-sell-button" id="headerSellButton" data-i18n="sellCar">
+                    Продать авто
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero-section" id="home">
+            <div class="hero-background"></div>
+            <div class="container hero-content">
+                <div class="hero-label">
+                    <span class="hero-label-dot"></span>
+                    <span data-i18n="heroLabel">АВТОМОБИЛЬНЫЙ МАРКЕТПЛЕЙС АЛБАНИИ</span>
+                </div>
+
+                <h1 data-i18n="heroTitle">Найди свой<br><span>идеальный автомобиль</span></h1>
+
+                <p class="hero-description" data-i18n="heroDescription">
+                    Покупай и продавай автомобили в Албании просто, удобно и безопасно.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalog" class="button button-primary button-large" data-i18n="browseCars">
+                        Смотреть автомобили
+                    </a>
+                    <button class="button button-outline button-large" id="heroSellButton" data-i18n="placeAd">
+                        Разместить объявление
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong id="heroCarCount">0</strong>
+                        <span data-i18n="statCars">автомобилей</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>4</strong>
+                        <span data-i18n="statLanguages">языка</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>24/7</strong>
+                        <span data-i18n="statAccess">доступ к объявлениям</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container">
+                <div class="search-panel">
+                    <div class="search-heading">
+                        <div>
+                            <span class="eyebrow" data-i18n="searchEyebrow">БЫСТРЫЙ ПОИСК</span>
+                            <h2 data-i18n="searchTitle">Найди автомобиль</h2>
+                        </div>
+                        <span class="search-heading-icon">⌕</span>
+                    </div>
+
+                    <form id="searchForm" class="search-grid">
+                        <div class="form-field">
+                            <label for="searchMake" data-i18n="makeLabel">Марка</label>
+                            <select id="searchMake">
+                                <option value="" data-i18n="allMakes">Все марки</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                <option value="Audi">Audi</option>
+                                <option value="Volkswagen">Volkswagen</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Volkswagen">Volkswagen</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="Skoda">Skoda</option>
+                                <option value="Porsche">Porsche</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="searchFuel" data-i18n="fuelLabel">Топливо</label>
+                            <select id="searchFuel">
+                                <option value="" data-i18n="allFuels">Любое топливо</option>
+                                <option value="Diesel" data-i18n="diesel">Дизель</option>
+                                <option value="Petrol" data-i18n="petrol">Бензин</option>
+                                <option value="Hybrid" data-i18n="hybrid">Гибрид</option>
+                                <option value="Electric" data-i18n="electric">Электро</option>
+                                <option value="LPG" data-i18n="lpg">Газ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="searchCity" data-i18n="cityLabel">Город</label>
+                            <select id="searchCity">
+                                <option value="" data-i18n="allCities">Все города</option>
+                                <option value="Tirana">Tirana</option>
+                                <option value="Durres">Durres</option>
+                                <option value="Kavaje">Kavaje</option>
+                                <option value="Vlore">Vlore</option>
+                                <option value="Shkoder">Shkoder</option>
+                                <option value="Elbasan">Elbasan</option>
+                                <option value="Fier">Fier</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="searchMaxPrice" data-i18n="maxPriceLabel">Максимальная цена (€)</label>
+                            <input type="number" id="searchMaxPrice" min="0" placeholder="Например, 15000">
+                        </div>
+
+                        <button class="button button-primary search-submit" type="submit" data-i18n="searchButton">
+                            Найти автомобиль
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow" data-i18n="categoriesEyebrow">ВЫБЕРИ СВОЙ СТИЛЬ</span>
+                        <h2 data-i18n="categoriesTitle">Популярные категории</h2>
+                    </div>
+                    <a href="#catalog" class="text-link" data-i18n="allCars">Все автомобили →</a>
+                </div>
+
+                <div class="category-grid">
+                    <button class="category-card" data-category="SUV">
+                        <span class="category-icon">🚙</span>
+                        <strong data-i18n="categorySuv">Внедорожники</strong>
+                        <span data-i18n="categoryExplore">Смотреть автомобили →</span>
+                    </button>
+
+                    <button class="category-card" data-category="Sedan">
+                        <span class="category-icon">🚘</span>
+                        <strong data-i18n="categorySedan">Седаны</strong>
+                        <span data-i18n="categoryExplore">Смотреть автомобили →</span>
+                    </button>
+
+                    <button class="category-card" data-category="Hatchback">
+                        <span class="category-icon">🚗</span>
+                        <strong data-i18n="categoryHatch">Хэтчбеки</strong>
+                        <span data-i18n="categoryExplore">Смотреть автомобили →</span>
+                    </button>
+
+                    <button class="category-card" data-category="Coupe">
+                        <span class="category-icon">🏎️</span>
+                        <strong data-i18n="categoryCoupe">Купе</strong>
+                        <span data-i18n="categoryExplore">Смотреть автомобили →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog-section section-padding" id="catalog">
+            <div class="container">
+                <div class="section-heading catalog-heading">
+                    <div>
+                        <span class="eyebrow" data-i18n="catalogEyebrow">АКТУАЛЬНЫЕ ПРЕДЛОЖЕНИЯ</span>
+                        <h2 data-i18n="catalogTitle">Последние объявления</h2>
+                        <p data-i18n="catalogDescription">Подбери автомобиль по своим предпочтениям.</p>
+                    </div>
+
+                    <div class="catalog-controls">
+                        <label for="sortSelect" class="visually-hidden" data-i18n="sortLabel">Сортировка</label>
+                        <select id="sortSelect">
+                            <option value="newest" data-i18n="sortNewest">Сначала новые</option>
+                            <option value="priceLow" data-i18n="sortPriceLow">Сначала дешевле</option>
+                            <option value="priceHigh" data-i18n="sortPriceHigh">Сначала дороже</option>
+                            <option value="year" data-i18n="sortYear">По году выпуска</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="active-filters" id="activeFilters"></div>
+
+                <div class="catalog-layout">
+                    <aside class="filter-sidebar">
+                        <div class="filter-sidebar-heading">
+                            <h3 data-i18n="filtersTitle">Фильтры</h3>
+                            <button id="resetFilters" class="reset-button" data-i18n="resetFilters">Сбросить</button>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterMake" data-i18n="makeLabel">Марка</label>
+                            <select id="filterMake">
+                                <option value="" data-i18n="allMakes">Все марки</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                <option value="Audi">Audi</option>
+                                <option value="Volkswagen">Volkswagen</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="Skoda">Skoda</option>
+                                <option value="Porsche">Porsche</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterFuel" data-i18n="fuelLabel">Топливо</label>
+                            <select id="filterFuel">
+                                <option value="" data-i18n="allFuels">Любое топливо</option>
+                                <option value="Diesel" data-i18n="diesel">Дизель</option>
+                                <option value="Petrol" data-i18n="petrol">Бензин</option>
+                                <option value="Hybrid" data-i18n="hybrid">Гибрид</option>
+                                <option value="Electric" data-i18n="electric">Электро</option>
+                                <option value="LPG" data-i18n="lpg">Газ</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterCity" data-i18n="cityLabel">Город</label>
+                            <select id="filterCity">
+                                <option value="" data-i18n="allCities">Все города</option>
+                                <option value="Tirana">Tirana</option>
+                                <option value="Durres">Durres</option>
+                                <option value="Kavaje">Kavaje</option>
+                                <option value="Vlore">Vlore</option>
+                                <option value="Shkoder">Shkoder</option>
+                                <option value="Elbasan">Elbasan</option>
+                                <option value="Fier">Fier</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterTransmission" data-i18n="transmissionLabel">Коробка передач</label>
+                            <select id="filterTransmission">
+                                <option value="" data-i18n="anyTransmission">Любая</option>
+                                <option value="Automatic" data-i18n="automatic">Автомат</option>
+                                <option value="Manual" data-i18n="manual">Механика</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterMaxPrice" data-i18n="maxPriceLabel">Максимальная цена (€)</label>
+                            <input type="number" id="filterMaxPrice" min="0" placeholder="25000">
+                        </div>
+
+                        <button class="button button-primary filter-apply" id="applyFilters" data-i18n="applyFilters">
+                            Применить фильтры
+                        </button>
+                    </aside>
+
+                    <div class="catalog-content">
+                        <div class="catalog-result-line">
+                            <span id="resultsCount">0 автомобилей</span>
+                            <button class="mobile-filter-button" id="mobileFilterButton" data-i18n="filtersTitle">
+                                Фильтры
+                            </button>
+                        </div>
+
+                        <div class="vehicle-grid" id="vehicleGrid"></div>
+
+                        <div class="empty-state hidden" id="emptyState">
+                            <span class="empty-state-icon">⌕</span>
+                            <h3 data-i18n="emptyTitle">Ничего не найдено</h3>
+                            <p data-i18n="emptyDescription">Попробуй изменить параметры поиска.</p>
+                            <button class="button button-primary" id="emptyResetButton" data-i18n="resetFilters">
+                                Сбросить фильтры
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-section section-padding" id="how-it-works">
+            <div class="container">
+                <div class="section-heading centered-heading">
+                    <span class="eyebrow" data-i18n="howEyebrow">ПРОСТО И УДОБНО</span>
+                    <h2 data-i18n="howTitle">Как это работает?</h2>
+                    <p data-i18n="howDescription">Всего несколько шагов отделяют тебя от нужного автомобиля.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-number">01</span>
+                        <span class="step-icon">⌕</span>
+                        <h3 data-i18n="stepOneTitle">Найди автомобиль</h3>
+                        <p data-i18n="stepOneDescription">Используй поиск и фильтры, чтобы подобрать подходящее предложение.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-number">02</span>
+                        <span class="step-icon">☎</span>
+                        <h3 data-i18n="stepTwoTitle">Свяжись с продавцом</h3>
+                        <p data-i18n="stepTwoDescription">Изучи объявление и свяжись с владельцем для уточнения деталей.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-number">03</span>
+                        <span class="step-icon">✓</span>
+                        <h3 data-i18n="stepThreeTitle">Договорись о покупке</h3>
+                        <p data-i18n="stepThreeDescription">Осмотри автомобиль и договорись с продавцом напрямую.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section section-padding" id="pricing">
+            <div class="container">
+                <div class="section-heading centered-heading">
+                    <span class="eyebrow" data-i18n="pricingEyebrow">ТАРИФЫ ДЛЯ ПРОДАВЦОВ</span>
+                    <h2 data-i18n="pricingTitle">Выбери продвижение</h2>
+                    <p data-i18n="pricingDescription">Размести объявление и выбери подходящий уровень видимости.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <article class="pricing-card">
+                        <span class="pricing-name" data-i18n="planStandard">STANDARD</span>
+                        <div class="pricing-price">€5</div>
+                        <p data-i18n="planStandardDescription">Обычное размещение объявления.</p>
+                        <ul>
+                            <li data-i18n="planFeatureOne">Публикация автомобиля</li>
+                            <li data-i18n="planFeatureTwo">Фотографии автомобиля</li>
+                            <li data-i18n="planFeatureThree">Отображение в каталоге</li>
+                        </ul>
+                        <button class="button button-outline pricing-button" data-plan="standard" data-i18n="choosePlan">
+                            Выбрать тариф
+                        </button>
+                    </article>
+
+                    <article class="pricing-card">
+                        <span class="pricing-name">TOP 10</span>
+                        <div class="pricing-price">€10</div>
+                        <p data-i18n="planTop10Description">Дополнительная видимость объявления.</p>
+                        <ul>
+                            <li data-i18n="planFeatureOne">Публикация автомобиля</li>
+                            <li data-i18n="planFeatureFour">Повышенное положение</li>
+                            <li data-i18n="planFeatureFive">Значок TOP</li>
+                        </ul>
+                        <button class="button button-outline pricing-button" data-plan="top10" data-i18n="choosePlan">
+                            Выбрать тариф
+                        </button>
+                    </article>
+
+                    <article class="pricing-card pricing-card-featured">
+                        <span class="popular-label" data-i18n="popularPlan">ПОПУЛЯРНЫЙ</span>
+                        <span class="pricing-name">TOP 5</span>
+                        <div class="pricing-price">€15</div>
+                        <p data-i18n="planTop5Description">Больше внимания к твоему объявлению.</p>
+                        <ul>
+                            <li data-i18n="planFeatureOne">Публикация автомобиля</li>
+                            <li data-i18n="planFeatureFour">Повышенное положение</li>
+                            <li data-i18n="planFeatureSix">Приоритетное размещение</li>
+                        </ul>
+                        <button class="button button-primary pricing-button" data-plan="top5" data-i18n="choosePlan">
+                            Выбрать тариф
+                        </button>
+                    </article>
+
+                    <article class="pricing-card">
+                        <span class="pricing-name">TOP 3</span>
+                        <div class="pricing-price">€20</div>
+                        <p data-i18n="planTop3Description">Высокая позиция в результатах поиска.</p>
+                        <ul>
+                            <li data-i18n="planFeatureOne">Публикация автомобиля</li>
+                            <li data-i18n="planFeatureFour">Повышенное положение</li>
+                            <li data-i18n="planFeatureSeven">Расширенное продвижение</li>
+                        </ul>
+                        <button class="button button-outline pricing-button" data-plan="top3" data-i18n="choosePlan">
+                            Выбрать тариф
+                        </button>
+                    </article>
+
+                    <article class="pricing-card pricing-card-premium">
+                        <span class="pricing-name">TOP 1</span>
+                        <div class="pricing-price">€25</div>
+                        <p data-i18n="planTop1Description">Максимальная заметность объявления.</p>
+                        <ul>
+                            <li data-i18n="planFeatureOne">Публикация автомобиля</li>
+                            <li data-i18n="planFeatureEight">Максимальный приоритет</li>
+                            <li data-i18n="planFeatureNine">Выделенное объявление</li>
+                        </ul>
+                        <button class="button button-primary pricing-button" data-plan="top1" data-i18n="choosePlan">
+                            Выбрать тариф
+                        </button>
+                    </article>
+                </div>
+                <p class="pricing-note" data-i18n="pricingNote">
+                    Демонстрационные тарифы. Реальная оплата требует подключения платёжного сервиса.
+                </p>
+            </div>
+        </section>
+
+        <section class="sell-banner">
+            <div class="container sell-banner-inner">
+                <div>
+                    <span class="eyebrow" data-i18n="sellEyebrow">ТВОЙ АВТОМОБИЛЬ ЗАСЛУЖИВАЕТ ВНИМАНИЯ</span>
+                    <h2 data-i18n="sellBannerTitle">Готов продать свой автомобиль?</h2>
+                    <p data-i18n="sellBannerDescription">Создай объявление и покажи его покупателям по всей Албании.</p>
+                </div>
+                <button class="button button-light button-large" id="bannerSellButton" data-i18n="startSelling">
+                    Начать продажу →
+                </button>
+            </div>
+        </section>
+
+        <section class="about-section section-padding" id="about">
+            <div class="container about-grid">
+                <div class="about-visual">
+                    <div class="about-visual-card">
+                        <span class="about-big-letter">A</span>
+                        <span class="about-visual-caption">AUTO UA ALBANIA</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="eyebrow" data-i18n="aboutEyebrow">О НАШЕМ ПРОЕКТЕ</span>
+                    <h2 data-i18n="aboutTitle">Автомобильный рынок становится ближе</h2>
+                    <p data-i18n="aboutText">
+                        Auto UA Albania — площадка, созданная для удобного поиска и размещения автомобильных объявлений в Албании.
+                    </p>
+                    <div class="about-points">
+                        <div><span>✓</span><p data-i18n="aboutPointOne">Удобный поиск автомобилей</p></div>
+                        <div><span>✓</span><p data-i18n="aboutPointTwo">Поддержка четырёх языков</p></div>
+                        <div><span>✓</span><p data-i18n="aboutPointThree">Простое размещение объявлений</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="logo footer-logo" href="#home">
+                    <span class="logo-icon">A</span>
+                    <span class="logo-text">AUTO <strong>UA</strong><small>ALBANIA</small></span>
+                </a>
+                <p data-i18n="footerDescription">Автомобили, которые находят своих владельцев.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3 data-i18n="footerNavigation">Навигация</h3>
+                <a href="#home" data-i18n="navHome">Главная</a>
+                <a href="#catalog" data-i18n="navCatalog">Автомобили</a>
+                <a href="#pricing" data-i18n="navPricing">Тарифы</a>
+            </div>
+
+            <div class="footer-column">
+                <h3 data-i18n="footerInformation">Информация</h3>
+                <a href="#about" data-i18n="navAbout">О проекте</a>
+                <a href="#how-it-works" data-i18n="navHow">Как это работает</a>
+                <a href="#" id="footerContact" data-i18n="contactUs">Связаться с нами</a>
+            </div>
+
+            <div class="footer-column footer-language">
+                <h3 data-i18n="footerLanguage">Язык сайта</h3>
+                <select id="footerLanguageSelect" aria-label="Select language">
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="sq">🇦🇱 Shqip</option>
+                    <option value="uk">🇺🇦 Українська</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© <span id="currentYear"></span> Auto UA Albania. <span data-i18n="allRights">Все права защищены.</span></p>
+            <span data-i18n="footerMade">Создано для автомобильного рынка Албании</span>
+        </div>
+    </footer>
+
+    <!-- Add listing modal -->
+    <div class="modal-overlay" id="listingModal" aria-hidden="true">
+        <div class="modal modal-large" role="dialog" aria-modal="true" aria-labelledby="listingModalTitle">
+            <button class="modal-close" data-close-modal="listingModal" aria-label="Close">×</button>
+            <div class="modal-heading">
+                <span class="eyebrow" data-i18n="listingEyebrow">НОВОЕ ОБЪЯВЛЕНИЕ</span>
+                <h2 id="listingModalTitle" data-i18n="listingTitle">Продай свой автомобиль</h2>
+                <p data-i18n="listingDescription">Заполни информацию об автомобиле.</p>
+            </div>
+
+            <form id="listingForm">
+                <div class="listing-form-grid">
+                    <div class="form-field">
+                        <label for="listingMake" data-i18n="makeLabel">Марка</label>
+                        <select id="listingMake" required>
+                            <option value="">—</option>
+                            <option>BMW</option>
+                            <option>Mercedes-Benz</option>
+                            <option>Audi</option>
+                            <option>Volkswagen</option>
+                            <option>Toyota</option>
+                            <option>Ford</option>
+                            <option>Hyundai</option>
+                            <option>Skoda</option>
+                            <option>Porsche</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingModel" data-i18n="modelLabel">Модель</label>
+                        <input id="listingModel" type="text" required maxlength="50" placeholder="Например, X5">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingYear" data-i18n="yearLabel">Год выпуска</label>
+                        <input id="listingYear" type="number" min="1950" max="2035" required placeholder="2020">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingPrice" data-i18n="priceLabel">Цена (€)</label>
+                        <input id="listingPrice" type="number" min="1" required placeholder="15000">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingMileage" data-i18n="mileageLabel">Пробег (км)</label>
+                        <input id="listingMileage" type="number" min="0" required placeholder="120000">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingFuel" data-i18n="fuelLabel">Топливо</label>
+                        <select id="listingFuel" required>
+                            <option value="Diesel" data-i18n="diesel">Дизель</option>
+                            <option value="Petrol" data-i18n="petrol">Бензин</option>
+                            <option value="Hybrid" data-i18n="hybrid">Гибрид</option>
+                            <option value="Electric" data-i18n="electric">Электро</option>
+                            <option value="LPG" data-i18n="lpg">Газ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingTransmission" data-i18n="transmissionLabel">Коробка передач</label>
+                        <select id="listingTransmission" required>
+                            <option value="Automatic" data-i18n="automatic">Автомат</option>
+                            <option value="Manual" data-i18n="manual">Механика</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="listingCity" data-i18n="cityLabel">Город</label>
+                        <select id="listingCity" required>
+                            <option value="Tirana">Tirana</option>
+                            <option value="Durres">Durres</option>
+                            <option value="Kavaje">Kavaje</option>
+                            <option value="Vlore">Vlore</option>
+                            <option value="Shkoder">Shkoder</option>
+                            <option value="Elbasan">Elbasan</option>
+                            <option value="Fier">Fier</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="listingDescription" data-i18n="descriptionLabel">Описание</label>
+                        <textarea id="listingDescription" rows="4" maxlength="1000" required placeholder="..."></textarea>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="listingImage" data-i18n="imageLabel">Ссылка на фотографию автомобиля</label>
+                        <input id="listingImage" type="url" placeholder="https://example.com/car.jpg">
+                        <small data-i18n="imageHint">Можно вставить прямую ссылку на изображение.</small>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="listingPhone" data-i18n="phoneLabel">Телефон продавца</label>
+                        <input id="listingPhone" type="tel" required placeholder="+355 ...">
+                    </div>
+                </div>
+
+                <div class="listing-plan-choice">
+                    <h3 data-i18n="selectPlan">Выбери тариф</h3>
+                    <div class="plan-choice-grid">
+                        <label><input type="radio" name="listingPlan" value="standard" checked><span>STANDARD — €5</span></label>
+                        <label><input type="radio" name="listingPlan" value="top10"><span>TOP 10 — €10</span></label>
+                        <label><input type="radio" name="listingPlan" value="top5"><span>TOP 5 — €15</span></label>
+                        <label><input type="radio" name="listingPlan" value="top3"><span>TOP 3 — €20</span></label>
+                        <label><input type="radio" name="listingPlan" value="top1"><span>TOP 1 — €25</span></label>
+                    </div>
+                </div>
+
+                <p class="form-disclaimer" data-i18n="formDisclaimer">
+                    Сейчас это демонстрационная версия: объявление сохраняется только в этом браузере.
+                </p>
+
+                <button class="button button-primary button-full" type="submit" data-i18n="publishListing">
+                    Опубликовать объявление
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vehicle details modal -->
+    <div class="modal-overlay" id="vehicleModal" aria-hidden="true">
+        <div class="modal vehicle-detail-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close-modal="vehicleModal" aria-label="Close">×</button>
+            <div id="vehicleDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Payment demo modal -->
+    <div class="modal-overlay" id="paymentModal" aria-hidden="true">
+        <div class="modal payment-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close-modal="paymentModal" aria-label="Close">×</button>
+            <div class="payment-icon">◇</div>
+            <span class="eyebrow" data-i18n="paymentEyebrow">ВЫБРАННЫЙ ТАРИФ</span>
+            <h2 data-i18n="paymentTitle">Подтверждение тарифа</h2>
+            <p id="paymentPlanName">STANDARD</p>
+            <div class="payment-price" id="paymentPlanPrice">€5</div>
+            <p class="payment-demo-note" data-i18n="paymentDemoNote">
+                Это демонстрация. Реальные платежи пока не подключены.
+            </p>
+            <button class="button button-primary button-full" id="confirmDemoPayment" data-i18n="confirmDemo">
+                Подтвердить демонстрацию
+            </button>
+        </div>
+    </div>
+
+    <!-- Favorites modal -->
+    <div class="modal-overlay" id="favoritesModal" aria-hidden="true">
+        <div class="modal favorites-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close-modal="favoritesModal" aria-label="Close">×</button>
+            <div class="modal-heading">
+                <span class="eyebrow" data-i18n="favoritesEyebrow">ТВОЯ ПОДБОРКА</span>
+                <h2 data-i18n="favoritesTitle">Избранные автомобили</h2>
+            </div>
+            <div id="favoritesContent" class="favorites-content"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
